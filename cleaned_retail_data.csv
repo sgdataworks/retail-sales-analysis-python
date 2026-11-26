@@ -1,0 +1,21 @@
+Order_ID,Date,Customer,Category,City,Sales,Quantity,Profit,Month,Profit_Margin,Performance
+1001,2026-01-05,Amit,Electronics,Pune,12000,2,2500,January,20.833333333333336,High Profit
+1002,2026-01-08,Riya,Clothing,Mumbai,2500,3,500,January,20.0,Normal Profit
+1003,2026-01-12,Neha,Furniture,Delhi,7000,1,1000,January,14.285714285714285,Normal Profit
+1004,2026-01-15,Rahul,Electronics,Pune,18000,2,4000,January,22.22222222222222,High Profit
+1005,2026-02-02,Amit,Clothing,Mumbai,3000,4,800,February,26.666666666666668,Normal Profit
+1006,2026-02-06,Priya,Furniture,Delhi,8000,2,1500,February,18.75,Normal Profit
+1007,2026-02-10,Neha,Electronics,Pune,15000,3,3500,February,23.333333333333332,High Profit
+1008,2026-02-14,Karan,Clothing,Mumbai,4000,2,900,February,22.5,Normal Profit
+1009,2026-03-01,Riya,Furniture,Delhi,9000,1,2000,March,22.22222222222222,Normal Profit
+1010,2026-03-05,Amit,Electronics,Pune,22000,2,5000,March,22.727272727272727,High Profit
+1011,2026-03-09,Priya,Clothing,Mumbai,3500,5,700,March,20.0,Normal Profit
+1012,2026-03-15,Rahul,Furniture,Delhi,6000,1,1200,March,20.0,Normal Profit
+1013,2026-04-02,Neha,Electronics,Pune,14000,2,3000,April,21.428571428571427,High Profit
+1014,2026-04-06,Karan,Clothing,Mumbai,4500,3,1000,April,22.22222222222222,Normal Profit
+1015,2026-04-10,Amit,Furniture,Delhi,10000,2,2200,April,22.0,High Profit
+1016,2026-04-15,Riya,Electronics,Pune,16000,1,4000,April,25.0,High Profit
+1017,2026-05-01,Priya,Clothing,Mumbai,5000,4,1200,May,24.0,Normal Profit
+1018,2026-05-07,Rahul,Furniture,Delhi,11000,2,2500,May,22.727272727272727,High Profit
+1019,2026-05-12,Karan,Electronics,Pune,20000,3,4500,May,22.5,High Profit
+1020,2026-05-20,Neha,Clothing,Mumbai,6000,2,1500,May,25.0,Normal Profit
