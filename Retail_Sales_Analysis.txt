@@ -1,0 +1,150 @@
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Create sample retail dataset
+data = {
+    "Order_ID": range(1001, 1021),
+    "Date": [
+        "2026-01-05", "2026-01-08", "2026-01-12", "2026-01-15",
+        "2026-02-02", "2026-02-06", "2026-02-10", "2026-02-14",
+        "2026-03-01", "2026-03-05", "2026-03-09", "2026-03-15",
+        "2026-04-02", "2026-04-06", "2026-04-10", "2026-04-15",
+        "2026-05-01", "2026-05-07", "2026-05-12", "2026-05-20"
+    ],
+    "Customer": [
+        "Amit", "Riya", "Neha", "Rahul", "Amit",
+        "Priya", "Neha", "Karan", "Riya", "Amit",
+        "Priya", "Rahul", "Neha", "Karan", "Amit",
+        "Riya", "Priya", "Rahul", "Karan", "Neha"
+    ],
+    "Category": [
+        "Electronics", "Clothing", "Furniture", "Electronics",
+        "Clothing", "Furniture", "Electronics", "Clothing",
+        "Furniture", "Electronics", "Clothing", "Furniture",
+        "Electronics", "Clothing", "Furniture", "Electronics",
+        "Clothing", "Furniture", "Electronics", "Clothing"
+    ],
+    "City": [
+        "Pune", "Mumbai", "Delhi", "Pune", "Mumbai",
+        "Delhi", "Pune", "Mumbai", "Delhi", "Pune",
+        "Mumbai", "Delhi", "Pune", "Mumbai", "Delhi",
+        "Pune", "Mumbai", "Delhi", "Pune", "Mumbai"
+    ],
+    "Sales": [
+        12000, 2500, 7000, 18000, 3000,
+        8000, 15000, 4000, 9000, 22000,
+        3500, 6000, 14000, 4500, 10000,
+        16000, 5000, 11000, 20000, 6000
+    ],
+    "Quantity": [
+        2, 3, 1, 2, 4, 2, 3, 2, 1, 2,
+        5, 1, 2, 3, 2, 1, 4, 2, 3, 2
+    ],
+    "Profit": [
+        2500, 500, 1000, 4000, 800,
+        1500, 3500, 900, 2000, 5000,
+        700, 1200, 3000, 1000, 2200,
+        4000, 1200, 2500, 4500, 1500
+    ]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Data cleaning
+df["Date"] = pd.to_datetime(df["Date"])
+
+df.drop_duplicates(inplace=True)
+
+df.fillna({
+    "Sales": df["Sales"].median(),
+    "Profit": df["Profit"].median(),
+    "Quantity": df["Quantity"].median()
+}, inplace=True)
+
+# 3. Create new calculated columns
+df["Month"] = df["Date"].dt.month_name()
+df["Profit_Margin"] = (df["Profit"] / df["Sales"]) * 100
+
+df["Performance"] = np.where(
+    df["Profit"] > 2000, "High Profit", "Normal Profit"
+)
+
+# 4. KPI Analysis
+total_sales = df["Sales"].sum()
+total_profit = df["Profit"].sum()
+total_orders = df["Order_ID"].nunique()
+total_quantity = df["Quantity"].sum()
+avg_profit_margin = df["Profit_Margin"].mean()
+
+print("----- RETAIL SALES REPORT -----")
+print("Total Sales:", total_sales)
+print("Total Profit:", total_profit)
+print("Total Orders:", total_orders)
+print("Total Quantity Sold:", total_quantity)
+print("Average Profit Margin:", round(avg_profit_margin, 2), "%")
+
+# 5. Category analysis
+category_sales = df.groupby("Category")["Sales"].sum().sort_values(ascending=False)
+
+print("\nSales by Category:")
+print(category_sales)
+
+# 6. City analysis
+city_profit = df.groupby("City")["Profit"].sum().sort_values(ascending=False)
+
+print("\nProfit by City:")
+print(city_profit)
+
+# 7. Monthly sales analysis
+monthly_sales = df.groupby("Month")["Sales"].sum()
+
+month_order = [
+    "January", "February", "March",
+    "April", "May", "June", "July",
+    "August", "September", "October",
+    "November", "December"
+]
+
+monthly_sales = monthly_sales.reindex(month_order).dropna()
+
+print("\nMonthly Sales:")
+print(monthly_sales)
+
+# 8. Visualize Category Sales
+plt.figure(figsize=(8, 5))
+category_sales.plot(kind="bar", color="skyblue")
+plt.title("Sales by Category")
+plt.xlabel("Category")
+plt.ylabel("Sales")
+plt.tight_layout()
+plt.savefig("category_sales.png")
+plt.show()
+
+# 9. Visualize Monthly Sales Trend
+plt.figure(figsize=(8, 5))
+monthly_sales.plot(kind="line", marker="o", color="green")
+plt.title("Monthly Sales Trend")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("monthly_sales.png")
+plt.show()
+
+# 10. Visualize Profit by City
+plt.figure(figsize=(8, 5))
+city_profit.plot(kind="bar", color="orange")
+plt.title("Profit by City")
+plt.xlabel("City")
+plt.ylabel("Profit")
+plt.tight_layout()
+plt.savefig("city_profit.png")
+plt.show()
+
+# 11. Export cleaned dataset
+df.to_csv("cleaned_retail_data.csv", index=False)
+
+print("\nProject completed successfully!")
+print("Charts and cleaned dataset saved.")
